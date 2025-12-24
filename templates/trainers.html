@@ -1,0 +1,93 @@
+{% include 'navbar.html' %}
+
+<style>
+    .page-container {
+        width: 90%;
+        margin: auto;
+    }
+
+    .page-title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 30px;
+        color: #2c3e50;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    th {
+        background-color: #2c3e50;
+        color: white;
+        padding: 14px;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    td {
+        padding: 14px;
+        border-bottom: 1px solid #eee;
+        vertical-align: middle;
+    }
+
+    tr:hover {
+        background-color: #f4f8fb;
+    }
+
+    .trainer-img {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #3498db;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 20px;
+        font-weight: bold;
+        color: #777;
+    }
+
+    .email {
+        color: #3498db;
+        font-weight: 500;
+    }
+</style>
+
+<div class="page-container">
+    <div class="page-title">Our Trainers</div>
+
+    <table>
+        <tr>
+            <th>Full Name</th>
+            <th>Expertise</th>
+            <th>Email</th>
+            <th>Photo</th>
+        </tr>
+
+        {% for trainer in trainers %}
+        <tr>
+            <td>{{ trainer.first_name }} {{ trainer.last_name }}</td>
+            <td>{{ trainer.expertise }}</td>
+            <td class="email">{{ trainer.email }}</td>
+            <td>
+                {% if trainer.trainer_photo %}
+                    <img src="{{ trainer.trainer_photo.url }}" class="trainer-img">
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="no-data">No trainers available</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>

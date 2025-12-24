@@ -1,0 +1,76 @@
+{% include 'navbar.html' %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f7fa;
+    }
+
+    .dashboard-container {
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    .dashboard-title {
+        font-size: 40px;
+        font-weight: bold;
+        margin-bottom: 40px;
+        color: #2c3e50;
+    }
+
+    .card-wrapper {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        background: white;
+        width: 220px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+    }
+
+    .card h2 {
+        font-size: 45px;
+        margin: 0;
+        color: #3498db;
+    }
+
+    .card p {
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #555;
+    }
+</style>
+
+<div class="dashboard-container">
+    <div class="dashboard-title">
+        Training Portal
+    </div>
+
+    <div class="card-wrapper">
+        <div class="card">
+            <h2>{{ total_courses }}</h2>
+            <p>Total Courses</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ total_trainers }}</h2>
+            <p>Total Trainers</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ total_students }}</h2>
+            <p>Total Students</p>
+        </div>
+    </div>
+</div>
