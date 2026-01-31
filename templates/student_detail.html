@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Detail</title>
+
+    <!-- Page specific CSS -->
+    <link rel="stylesheet" href="{% static 'css/student_detail.css' %}">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="detail-wrapper">
+
+    <div class="student-card">
+
+        <!-- ================= PHOTO ================= -->
+        <div class="student-photo">
+            {% if student.student_photo %}
+                <img src="{{ student.student_photo.url }}" alt="Student Photo">
+            {% else %}
+                <img src="{% static 'images/default-user.png' %}" alt="Student Photo">
+            {% endif %}
+        </div>
+
+        <!-- ================= NAME ================= -->
+        <h2 class="student-name">
+            {{ student.first_name }} {{ student.last_name }}
+        </h2>
+
+        <!-- ================= COURSE ================= -->
+        <p class="student-course">
+            Course: {{ student.enrolled_course }}
+        </p>
+
+        <!-- ================= EMAIL ================= -->
+        <p class="student-email">
+            <i class="fa fa-envelope"></i>
+            {{ student.email }}
+        </p>
+
+        <!-- ================= STATUS ================= -->
+        <p class="student-status">
+            Status:
+            {% if student.is_active %}
+                <span class="active">Active</span>
+            {% else %}
+                <span class="inactive">Inactive</span>
+            {% endif %}
+        </p>
+
+        <!-- ================= ACTIONS (NEXT LINE) ================= -->
+        <div class="student-actions">
+
+            <!-- Back (always visible) -->
+            <a href="{% url 'student_list' %}" title="Back">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+
+            {% if user.is_authenticated and student.is_active %}
+
+                <!-- Edit -->
+                <a href="{% url 'edit_student' student.id %}" title="Edit">
+                    <i class="fa fa-edit"></i>
+                </a>
+
+                <!-- Delete -->
+                <a href="{% url 'delete_student' student.id %}" title="Delete">
+                    <i class="fa fa-trash"></i>
+                </a>
+
+            {% endif %}
+        </div>
+        <!-- ======================================================= -->
+
+    </div>
+
+</div>
+
+</body>
+</html>

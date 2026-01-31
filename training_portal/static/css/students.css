@@ -1,0 +1,124 @@
+ .page-container {
+        width: 90%;
+        margin: auto;
+    }
+
+    .profile-img {
+    width: 80px;              /* size control (60–100px ideal) */
+    height: 80px;
+    border-radius: 50%;       /* circle */
+    object-fit: cover;        /* image distort na ho */
+    border: 3px solid #38bdf8; /* sky blue outline */
+    padding: 3px;             /* thoda gap inside */
+    background-color: #fff;   /* clean look */
+}
+
+    .page-title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 30px;
+        color: #2c3e50;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    th {
+        background-color: #2c3e50;
+        color: white;
+        padding: 14px;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    td {
+        padding: 14px;
+        border-bottom: 1px solid #eee;
+        vertical-align: middle;
+    }
+
+    tr:hover {
+        background-color: #f4f8fb;
+    }
+
+    .status {
+        font-weight: bold;
+        padding: 6px 12px;
+        border-radius: 20px;
+        display: inline-block;
+        font-size: 14px;
+        text-align: center;
+        min-width: 80px;
+    }
+
+    .active {
+        background-color: #2ecc71;
+        color: white;
+    }
+
+    .inactive {
+        background-color: #e74c3c;
+        color: white;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 20px;
+        font-weight: bold;
+        color: #777;
+    }
+
+    .fa {
+    font-size: 16px;
+    color: #34495e;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+/* ===== Action Column ===== */
+td:last-child {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ===== Action Links ===== */
+td:last-child a {
+    text-decoration: none;
+    margin-right: 12px;
+}
+
+
+.fa:hover {
+    transform: scale(1.15);
+}
+
+.fa-eye:hover {
+    color: #4f8fdd;
+}
+
+.fa-edit:hover {
+    color: #f39c12;
+}
+
+.fa-trash:hover {
+    color: #e74c3c;
+}
+
+.fa-undo:hover {
+    color: #1e8e3e;
+}
+
+
+ /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+        th,
+        td {
+            padding: 10px;
+            font-size: 13px;
+        }
+    }

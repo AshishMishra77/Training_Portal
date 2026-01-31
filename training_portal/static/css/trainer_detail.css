@@ -1,0 +1,88 @@
+/* Center card */
+.detail-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 80px;
+}
+
+/* Card */
+.trainer-card {
+    width: 520px;
+    padding: 40px 20px;
+    background: #ffffff;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+/* Photo */
+.trainer-photo img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #4f8fdd;
+    margin-bottom: 18px;
+}
+
+/* Name */
+.trainer-name {
+    font-size: 34px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+/* Expertise */
+.trainer-course {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+/* Email */
+.trainer-email {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.trainer-email i {
+    margin-right: 8px;
+}
+
+/* Status */
+.trainer-status {
+    font-size: 20px;
+    margin-bottom: 24px;
+}
+
+.trainer-status .active {
+    color: green;
+    font-weight: bold;
+}
+
+.trainer-status .inactive {
+    color: red;
+    font-weight: bold;
+}
+
+/* Actions */
+.trainer-actions {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+}
+
+.trainer-actions a {
+    font-size: 22px;
+    color: #2c3e50;
+    transition: 0.2s ease;
+}
+
+.trainer-actions a:hover {
+    transform: scale(1.15);
+}
+
+/* Icon hover colors */
+.fa-arrow-left:hover { color: #4f8fdd; }
+.fa-edit:hover { color: #f39c12; }
+.fa-trash:hover { color: #e74c3c; }

@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>403 | Access Denied</title>
+
+    <!-- Optional: Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/403.css' %}">
+</head>
+
+<body>
+
+<div class="error-wrapper">
+
+    <div class="error-card">
+
+        <!-- Error Code -->
+        <div class="error-code">403</div>
+
+        <!-- Title -->
+        <h1 class="error-title">Access Denied</h1>
+
+        <!-- Subtitle -->
+        <p class="error-subtitle">
+            Oops! You don’t have permission to access this page.
+        </p>
+
+        <!-- Description -->
+        <p class="error-description">
+            The server understood your request but refuses to authorize it.
+            This usually happens when you try to access a restricted resource
+            without the required permissions.
+        </p>
+
+        <!-- Action Button -->
+        <div class="error-actions">
+            <a href="{% url 'home' %}" class="btn-home">
+                Go to Homepage
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

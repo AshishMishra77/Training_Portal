@@ -1,0 +1,174 @@
+    .page-container {
+        width: 90%;
+        margin: auto;
+    }
+
+      .profile-img {
+    width: 80px;              /* size control (60–100px ideal) */
+    height: 80px;
+    border-radius: 50%;       /* circle */
+    object-fit: cover;        /* image distort na ho */
+    border: 3px solid #38bdf8; /* sky blue outline */
+    padding: 3px;             /* thoda gap inside */
+    background-color: #fff;   /* clean look */
+}
+
+    .page-title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 30px;
+        color: #2c3e50;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    th {
+        background-color: #2c3e50;
+        color: white;
+        padding: 14px;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    td {
+        padding: 14px;
+        border-bottom: 1px solid #eee;
+        vertical-align: middle;
+    }
+
+    tr:hover {
+        background-color: #f4f8fb;
+    }
+
+    .trainer-img {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #3498db;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 20px;
+        font-weight: bold;
+        color: #777;
+    }
+
+    .email {
+        color: #3498db;
+        font-weight: 500;
+    }
+
+    
+/* ===== Action Column ===== */
+td:last-child {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ===== Action Links ===== */
+td:last-child a {
+    text-decoration: none;
+    margin-right: 12px;
+}
+
+/* ===== Action Icons ===== */
+.fa {
+    font-size: 16px;
+    color: #34495e;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.fa:hover {
+    transform: scale(1.15);
+}
+
+.fa-eye:hover {
+    color: #4f8fdd;
+}
+
+.fa-edit:hover {
+    color: #f39c12;
+}
+
+.fa-trash:hover {
+    color: #e74c3c;
+}
+
+.fa-undo:hover {
+    color: #1e8e3e;
+}
+
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+        th,
+        td {
+            padding: 10px;
+            font-size: 13px;
+        }
+    }
+/* ===================== MESSAGE POPUPS ===================== */
+
+.message-container {
+    width: 90%;
+    margin: 15px auto 20px;
+}
+
+/* Base alert style (matches your UI) */
+.custom-alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    background-color: #f8fafc;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* ===== DELETE (Red) ===== */
+.custom-alert.error,
+.custom-alert.danger {
+    background-color: #fdecea;
+    color: #7f1d1d;
+    border-left: 5px solid #e74c3c;
+}
+
+/* ===== UPDATE / RESTORE (Green) ===== */
+.custom-alert.success {
+    background-color: #e6f4ea;
+    color: #14532d;
+    border-left: 5px solid #1e8e3e;
+}
+
+/* ===== INFO (Optional / neutral) ===== */
+.custom-alert.info {
+    background-color: #eef4ff;
+    color: #1e3a8a;
+    border-left: 5px solid #4f8fdd;
+}
+
+/* Close button */
+.custom-alert .close-btn {
+    position: absolute;
+    top: 6px;
+    right: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    color: #555;
+}
+
+.custom-alert .close-btn:hover {
+    color: #000;
+}
+
+    

@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Trainer Detail</title>
+
+    <!-- Page specific CSS -->
+    <link rel="stylesheet" href="{% static 'css/trainer_detail.css' %}">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="detail-wrapper">
+
+    <div class="trainer-card">
+
+        <!-- ================= PHOTO ================= -->
+        <div class="trainer-photo">
+            {% if trainer.trainer_photo %}
+                <img src="{{ trainer.trainer_photo.url }}" alt="Trainer Photo">
+            {% else %}
+                <img src="{% static 'images/default-user.png' %}" alt="Trainer Photo">
+            {% endif %}
+        </div>
+
+        <!-- ================= NAME ================= -->
+        <h2 class="trainer-name">
+            {{ trainer.first_name }} {{ trainer.last_name }}
+        </h2>
+
+        <!-- ================= EXPERTISE ================= -->
+        <p class="trainer-course">
+            Expertise: {{ trainer.expertise }}
+        </p>
+
+        <!-- ================= EMAIL ================= -->
+        <p class="trainer-email">
+            <i class="fa fa-envelope"></i>
+            {{ trainer.email }}
+        </p>
+
+        <!-- ================= STATUS ================= -->
+        <p class="trainer-status">
+            Status:
+            {% if trainer.is_active %}
+                <span class="active">Active</span>
+            {% else %}
+                <span class="inactive">Inactive</span>
+            {% endif %}
+        </p>
+
+        <!-- ================= ACTIONS (NEXT LINE) ================= -->
+        <div class="trainer-actions">
+
+            <!-- Back (always visible) -->
+            <a href="{% url 'trainer_list' %}" title="Back">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+
+            {% if user.is_authenticated and trainer.is_active %}
+
+                <!-- Edit -->
+                <a href="{% url 'edit_trainer' trainer.id %}" title="Edit">
+                    <i class="fa fa-edit"></i>
+                </a>
+
+                <!-- Delete -->
+                <a href="{% url 'delete_trainer' trainer.id %}" title="Delete">
+                    <i class="fa fa-trash"></i>
+                </a>
+
+            {% endif %}
+        </div>
+        <!-- ======================================================= -->
+
+    </div>
+
+</div>
+
+</body>
+</html>

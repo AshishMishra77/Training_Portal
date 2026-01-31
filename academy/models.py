@@ -19,7 +19,8 @@ class Trainer(models.Model):
     email = models.EmailField(unique=True)
     expertise = models.CharField(max_length=100)
     trainer_photo = models.ImageField(upload_to='trainers/', blank=True, null=True) #installed pillow for the image field
-
+    is_active = models.BooleanField(default = True)
+    
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
 
@@ -31,6 +32,8 @@ class Student(models.Model):
     is_active = models.BooleanField(default=True)
     enrolled_course = models.ForeignKey(Course, on_delete=models.CASCADE)
     trainer = models.ForeignKey(Trainer, on_delete=models.SET_NULL, null=True, blank = True)
+    student_photo = models.ImageField(upload_to='students/', blank=True, null=True) #installed pillow for the image field
+
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"

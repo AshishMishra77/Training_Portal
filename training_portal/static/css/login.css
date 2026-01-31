@@ -1,0 +1,147 @@
+/* ================= PAGE BACKGROUND ================= */
+body {
+    background: #f4f7fb;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont;
+    color: #1f2937;
+}
+
+/* ================= PAGE HEADING ================= */
+h2 {
+    max-width: 900px;
+    margin: 40px auto 20px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1f3b64;
+}
+
+/* ================= FORM WRAPPER ================= */
+form {
+    max-width: 900px;
+    margin: 0 auto 60px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    padding: 30px 40px;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+form:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* ================= DJANGO FORM ROWS ================= */
+form p {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+/* ================= LABELS ================= */
+form label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #1f3b64;
+    letter-spacing: 0.2px;
+}
+
+/* ================= INPUTS ================= */
+form input,
+form select,
+form textarea {
+    padding: 12px 14px;
+    border: 1px solid #d0d7e2;
+    border-radius: 6px;
+    font-size: 15px;
+    width: 100%;
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ================= FOCUS ================= */
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #4f8fdd;
+    box-shadow: 0 0 0 1px rgba(79, 143, 221, 0.4);
+}
+
+/* ================= CHECKBOX FIX ================= */
+form input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+/* ================= FORM ACTIONS ================= */
+.form-actions {
+    margin-top: 28px;
+    display: flex;
+    gap: 14px;
+}
+
+/* ================= SUBMIT BUTTON ================= */
+form button[type="submit"] {
+    background: linear-gradient(135deg, #4f8fdd, #3c79c9);
+    color: #ffffff;
+    border: none;
+    padding: 11px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+form button[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(79, 143, 221, 0.4);
+}
+
+/* ================= CANCEL BUTTON ================= */
+.form-actions .btn-cancel {
+    background: #f1f5f9;
+    color: #1f2937;
+    border: 1px solid #d0d7e2;
+    padding: 11px 24px;
+    font-size: 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.form-actions .btn-cancel:hover {
+    background: #e5ebf3;
+    border-color: #b9c6da;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    form {
+        padding: 20px;
+    }
+
+    form p {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    h2 {
+        margin: 30px 20px 15px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button,
+    .form-actions .btn-cancel {
+        width: 100%;
+        text-align: center;
+    }
+}

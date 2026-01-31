@@ -1,93 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Trainers</title>
+
+    <!-- Page specific CSS -->
+    <link rel="stylesheet" href="{% static 'css/trainers.css' %}">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
 {% include 'navbar.html' %}
 
-<style>
-    .page-container {
-        width: 90%;
-        margin: auto;
-    }
+<!-- ===================== CUSTOM POPUP MESSAGES ===================== -->
+<!-- Messages Django views se aate hain -->
+{% if messages %}
+<div class="message-container">
+    {% for message in messages %}
+        {% if 'trainer' in message.tags %}
+            <div class="custom-alert {{ message.tags }}">
+                {{ message }}
+                <span class="close-btn">&times;</span>
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
 
-    .page-title {
-        text-align: center;
-        font-size: 32px;
-        font-weight: bold;
-        margin-bottom: 30px;
-        color: #2c3e50;
-    }
+<!-- ================================================================ -->
 
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        background: white;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    }
-
-    th {
-        background-color: #2c3e50;
-        color: white;
-        padding: 14px;
-        font-size: 16px;
-        text-align: left;
-    }
-
-    td {
-        padding: 14px;
-        border-bottom: 1px solid #eee;
-        vertical-align: middle;
-    }
-
-    tr:hover {
-        background-color: #f4f8fb;
-    }
-
-    .trainer-img {
-        width: 70px;
-        height: 70px;
-        object-fit: cover;
-        border-radius: 50%;
-        border: 2px solid #3498db;
-    }
-
-    .no-data {
-        text-align: center;
-        padding: 20px;
-        font-weight: bold;
-        color: #777;
-    }
-
-    .email {
-        color: #3498db;
-        font-weight: 500;
-    }
-</style>
 
 <div class="page-container">
-    <div class="page-title">Our Trainers</div>
 
+    <!-- Page Heading -->
+    <div class="page-title">
+        Our Trainers
+    </div>
+
+    <!-- ===================== TRAINERS TABLE ===================== -->
     <table>
+
         <tr>
             <th>Full Name</th>
             <th>Expertise</th>
             <th>Email</th>
             <th>Photo</th>
+            <th>Action</th>
         </tr>
 
         {% for trainer in trainers %}
         <tr>
+
             <td>{{ trainer.first_name }} {{ trainer.last_name }}</td>
             <td>{{ trainer.expertise }}</td>
             <td class="email">{{ trainer.email }}</td>
+
+            <!-- Trainer Photo -->
             <td>
                 {% if trainer.trainer_photo %}
                     <img src="{{ trainer.trainer_photo.url }}" class="trainer-img">
                 {% else %}
-                    —
+                    <img src="{% static 'images/default-user.png' %}"
+                         alt="Trainer Photo"
+                         class="profile-img">
                 {% endif %}
             </td>
+
+            <!-- ===================== ACTIONS ===================== -->
+            <td>
+
+                <!-- VIEW (Always visible) -->
+                <a href="{% url 'trainer_detail' trainer.id %}" title="View">
+                    <i class="fa fa-eye"></i>
+                </a>
+
+                {% if user.is_authenticated %}
+
+                    {% if trainer.is_active %}
+                        <!-- EDIT -->
+                        <a href="{% url 'edit_trainer' trainer.id %}" title="Edit">
+                            <i class="fa fa-edit"></i>
+                        </a>
+
+                        <!-- DELETE -->
+                        <a href="{% url 'delete_trainer' trainer.id %}" title="Delete">
+                            <i class="fa fa-trash"></i>
+                        </a>
+
+                    {% else %}
+                        <!-- RESTORE -->
+                        <a href="{% url 'trainer_restore' trainer.id %}"
+                           title="Restore"
+                           class="restore-icon">
+                            <i class="fa fa-undo"></i>
+                        </a>
+                    {% endif %}
+
+                {% endif %}
+            </td>
+            <!-- ==================================================== -->
+
         </tr>
+
         {% empty %}
         <tr>
-            <td colspan="4" class="no-data">No trainers available</td>
+            <td colspan="5" class="no-data">No trainers available</td>
         </tr>
         {% endfor %}
+
     </table>
+    <!-- ========================================================= -->
+
 </div>
+
+<!-- ===================== MESSAGE JS ===================== -->
+<script>
+    // Auto-hide messages after 3 seconds
+    setTimeout(function () {
+        document.querySelectorAll('.custom-alert').forEach(alert => {
+            alert.style.display = 'none';
+        });
+    }, 3000);
+
+    // Manual close button
+    document.addEventListener('click', function (e) {
+        if (e.target.classList.contains('close-btn')) {
+            e.target.parentElement.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>

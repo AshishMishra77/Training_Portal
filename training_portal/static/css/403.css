@@ -1,0 +1,114 @@
+/* ===== Global ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1f2937;
+}
+
+/* ===== Wrapper ===== */
+.error-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== Card ===== */
+.error-card {
+    background: #ffffff;
+    max-width: 520px;
+    width: 90%;
+    padding: 50px 40px;
+    text-align: center;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    animation: fadeIn 0.4s ease;
+}
+
+/* ===== Error Code ===== */
+.error-code {
+    font-size: 96px;
+    font-weight: 800;
+    color: #4f8fdd;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+/* ===== Title ===== */
+.error-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1f3b64;
+}
+
+/* ===== Subtitle ===== */
+.error-subtitle {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    color: #475569;
+}
+
+/* ===== Description ===== */
+.error-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* ===== Actions ===== */
+.error-actions {
+    display: flex;
+    justify-content: center;
+}
+
+/* ===== Button ===== */
+.btn-home {
+    background: linear-gradient(135deg, #4f8fdd, #3c79c9);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-home:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 18px rgba(79, 143, 221, 0.35);
+}
+
+/* ===== Animation ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .error-code {
+        font-size: 72px;
+    }
+
+    .error-title {
+        font-size: 22px;
+    }
+
+    .error-card {
+        padding: 40px 24px;
+    }
+}

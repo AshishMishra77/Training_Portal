@@ -1,0 +1,54 @@
+
+
+.delete-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-card {
+    background: #fff;
+    width: 450px;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.delete-header {
+    background-color: #dc3545;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.delete-body {
+    padding: 25px;
+}
+
+.delete-text {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.student-details p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.warning-box {
+    background: #fdecea;
+    color: #842029;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.delete-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}

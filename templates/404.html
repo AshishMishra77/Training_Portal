@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>404 | Page Not Found</title>
+
+    <!-- Reusing same CSS as 403 page -->
+    <link rel="stylesheet" href="{% static 'css/403.css' %}">
+</head>
+
+<body>
+
+<div class="error-wrapper">
+
+    <div class="error-card">
+
+        <!-- Error Code -->
+        <div class="error-code">404</div>
+
+        <!-- Title -->
+        <h1 class="error-title">Page Not Found</h1>
+
+        <!-- Subtitle -->
+        <p class="error-subtitle">
+            Oops! The page you are looking for doesn’t exist.
+        </p>
+
+        <!-- Description -->
+        <p class="error-description">
+            The link might be broken, the page may have been removed,
+            or you may have typed the address incorrectly.
+        </p>
+
+        <!-- Action -->
+        <div class="error-actions">
+            <a href="{% url 'home' %}" class="btn-home">
+                Go to Homepage
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

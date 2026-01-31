@@ -1,0 +1,88 @@
+
+/* Center card */
+.detail-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 80px;
+}
+
+/* Card */
+.student-card {
+    width: 520px;
+    padding: 40px 20px;
+    background: #ffffff;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+/* Photo */
+.student-photo img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #4f8fdd;
+    margin-bottom: 18px;
+}
+
+/* Name */
+.student-name {
+    font-size: 34px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+/* Course */
+.student-course {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+/* Email */
+.student-email {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.student-email i {
+    margin-right: 8px;
+}
+
+/* Status */
+.student-status {
+    font-size: 20px;
+    margin-bottom: 24px;
+}
+
+.student-status .active {
+    color: green;
+    font-weight: bold;
+}
+
+.student-status .inactive {
+    color: red;
+    font-weight: bold;
+}
+
+/* Actions */
+.student-actions {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+}
+
+.student-actions a {
+    font-size: 22px;
+    color: #2c3e50;
+    transition: 0.2s ease;
+}
+
+.student-actions a:hover {
+    transform: scale(1.15);
+}
+
+.fa-arrow-left:hover { color: #4f8fdd; }
+.fa-edit:hover { color: #f39c12; }
+.fa-trash:hover { color: #e74c3c; }

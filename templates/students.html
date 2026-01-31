@@ -1,102 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Students</title>
+
+    <!-- Page specific CSS (unchanged) -->
+    <link rel="stylesheet" href="{% static 'css/students.css' %}">
+    <link rel="stylesheet" href="{% static 'css/messages.css' %}">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
 {% include 'navbar.html' %}
 
-<style>
-    .page-container {
-        width: 90%;
-        margin: auto;
-    }
+<!-- ===================== CUSTOM POPUP MESSAGES ===================== -->
+<!-- ONLY student-related messages will appear here -->
+{% if messages %}
+<div class="message-container">
+    {% for message in messages %}
+        {% if 'student' in message.tags %}
+            <div class="custom-alert {{ message.tags }}">
+                {{ message }}
+                <span class="close-btn">&times;</span>
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
+<!-- ================================================================ -->
 
-    .page-title {
-        text-align: center;
-        font-size: 32px;
-        font-weight: bold;
-        margin-bottom: 30px;
-        color: #2c3e50;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        background: white;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    }
-
-    th {
-        background-color: #2c3e50;
-        color: white;
-        padding: 14px;
-        font-size: 16px;
-        text-align: left;
-    }
-
-    td {
-        padding: 14px;
-        border-bottom: 1px solid #eee;
-        vertical-align: middle;
-    }
-
-    tr:hover {
-        background-color: #f4f8fb;
-    }
-
-    .status {
-        font-weight: bold;
-        padding: 6px 12px;
-        border-radius: 20px;
-        display: inline-block;
-        font-size: 14px;
-        text-align: center;
-        min-width: 80px;
-    }
-
-    .active {
-        background-color: #2ecc71;
-        color: white;
-    }
-
-    .inactive {
-        background-color: #e74c3c;
-        color: white;
-    }
-
-    .no-data {
-        text-align: center;
-        padding: 20px;
-        font-weight: bold;
-        color: #777;
-    }
-</style>
 
 <div class="page-container">
-    <div class="page-title">Students</div>
 
+    <!-- Page Heading -->
+    <div class="page-title">
+        Our Students
+    </div>
+
+    <!-- ===================== STUDENTS TABLE ===================== -->
     <table>
+
         <tr>
             <th>Full Name</th>
-            <th>Email</th>
             <th>Course</th>
-            <th>Trainer</th>
-            <th>Status</th>
+            <th>Email</th>
+            <th>Photo</th>
+            <th>Action</th>
         </tr>
 
         {% for student in students %}
         <tr>
+
             <td>{{ student.first_name }} {{ student.last_name }}</td>
-            <td>{{ student.email }}</td>
-            <td>{{ student.enrolled_course.course_name }}</td>
-            <td>{{ student.trainer.first_name }}</td>
+            <td>{{ student.enrolled_course }}</td>
+            <td class="email">{{ student.email }}</td>
+
+            <!-- Student Photo -->
             <td>
-                {% if student.is_active %}
-                    <span class="status active">Active</span>
+                {% if student.student_photo %}
+                    <img src="{{ student.student_photo.url }}" class="profile-img">
                 {% else %}
-                    <span class="status inactive">Inactive</span>
+                    <img src="{% static 'images/default-user.png' %}"
+                         alt="Student Photo"
+                         class="profile-img">
                 {% endif %}
             </td>
+
+            <!-- ===================== ACTIONS ===================== -->
+            <td>
+    
+
+                <!-- VIEW (Always visible) -->
+                <a href="{% url 'student_detail' student.id %}" title="View">
+                    <i class="fa fa-eye"></i>
+                </a>
+
+                {% if user.is_authenticated %}
+
+                    {% if student.is_active %}
+                        <!-- EDIT -->
+                        <a href="{% url 'edit_student' student.id %}" title="Edit">
+                            <i class="fa fa-edit"></i>
+                        </a>
+
+                        <!-- DELETE -->
+                        <a href="{% url 'delete_student' student.id %}" title="Delete">
+                            <i class="fa fa-trash"></i>
+                        </a>
+
+                    {% else %}
+                        <!-- RESTORE -->
+                        <a href="{% url 'student_restore' student.id %}"
+                           title="Restore"
+                           class="restore-icon">
+                            <i class="fa fa-undo"></i>
+                        </a>
+                    {% endif %}
+
+                {% endif %}
+            </td>
+            <!-- ==================================================== -->
+
         </tr>
+
         {% empty %}
         <tr>
-            <td colspan="5" class="no-data">No students available</td>
+            <td colspan="5" class="no-data">
+                No students available
+            </td>
         </tr>
         {% endfor %}
+
     </table>
+    <!-- ========================================================= -->
+
 </div>
+
+<!-- ===================== MESSAGE JS ===================== -->
+<script>
+    // Auto-hide messages after 3 seconds
+    setTimeout(function () {
+        document.querySelectorAll('.custom-alert').forEach(alert => {
+            alert.style.display = 'none';
+        });
+    }, 3000);
+
+    // Manual close button
+    document.addEventListener('click', function (e) {
+        if (e.target.classList.contains('close-btn')) {
+            e.target.parentElement.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
